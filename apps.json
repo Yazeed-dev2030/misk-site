@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "_comment": "قائمة التطبيقات: تقرؤها صفحة /apps/ والتطبيقان لاحقًا. أضف تطبيقًا هنا فقط. اترك حقول المتجر فارغة حتى يُنشر التطبيق.",
+  "apps": [
+    {
+      "id": "misk",
+      "name": { "ar": "مسك ومداد", "en": "Misk wa Midad" },
+      "tagline": {
+        "ar": "مصحف ومواقيت وأذكار وقبلة وصوتيات، بلا حسابات وبلا تتبّع.",
+        "en": "Quran, prayer times, athkar, qibla and audio. No accounts, no tracking."
+      },
+      "icon": "/assets/logo.png",
+      "ios": "",
+      "android": ""
+    }
+  ],
+  "desktop": {
+    "mac": "",
+    "windows": ""
+  }
+}
