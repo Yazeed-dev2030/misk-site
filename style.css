@@ -95,3 +95,23 @@ footer.site a{margin:0 10px;color:var(--muted)}
 .app .stretch::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
 .app .links{position:relative;z-index:1}
 .app .more{margin-top:8px;color:var(--primary);font-size:.88rem;font-weight:700}
+
+/* صفحات سياسة الخصوصية: نص قانوني بقوائم عادية */
+.policy ul{padding-inline-start:1.3em;margin:.4em 0}
+.policy li{margin:.35em 0}
+.policy h2{font-size:1.25rem}
+.policy h2.lang{font-size:1.5rem;margin-top:2.4em;padding-top:1em;border-top:.8px solid var(--line)}
+.policy .xlinks{margin:0 0 1em}
+.policy section.en{direction:ltr;text-align:left}
+.policy section.en h2{font-family:"Plex",sans-serif}
+.policy section.en li{padding-left:0}
+
+/* أيقونات المتاجر داخل الأزرار */
+.btn .ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.5em}
+
+/* معرض لقطات التطبيق: صف أفقي قابل للتمرير */
+.shots-title{font-size:1.2rem;margin:1.6em 0 .5em}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:0 0 auto;width:min(46vw,200px);scroll-snap-align:start;text-align:center}
+.shots img{width:100%;height:auto;display:block;border-radius:22px;border:.8px solid var(--outline);background:var(--surface-var)}
+.shots figcaption{margin-top:6px;font-size:.8rem;color:var(--muted)}
