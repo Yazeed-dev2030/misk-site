@@ -28,7 +28,8 @@
       },
       "icon": "/assets/logo.png",
       "windows": "https://apps.microsoft.com/detail/9njr9ntht3kc",
-      "mac": ""
+      "mac": "",
+      "web": "https://miskwamidad.com/desktop/"
     }
   ],
   "desktop": {
