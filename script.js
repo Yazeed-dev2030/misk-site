@@ -1,18 +1,26 @@
-// تبديل المظهر: فاتح افتراضيًا، ويُحفظ اختيار الزائر على جهازه فقط.
+// المظهر: يتبع سمة النظام افتراضيًا، وإن اختار الزائر بزر التبديل يُحفظ اختياره على جهازه فقط.
 (function () {
   var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  root.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+  function system() { return mq && mq.matches ? 'dark' : 'light'; }
+  root.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : system();
+
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    function paint() { btn.textContent = root.dataset.theme === 'dark' ? '☀︎ فاتح' : '☾ داكن'; }
+    function paint() { if (btn) btn.textContent = root.dataset.theme === 'dark' ? '☀︎ فاتح' : '☾ داكن'; }
     paint();
-    btn.addEventListener('click', function () {
+    if (btn) btn.addEventListener('click', function () {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
       paint();
+    });
+    // إن لم يختر الزائر بنفسه، نتبع تغيّر سمة النظام مباشرة.
+    if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+      var chosen = null;
+      try { chosen = localStorage.getItem('theme'); } catch (e) {}
+      if (!chosen) { root.dataset.theme = system(); paint(); }
     });
   });
 })();

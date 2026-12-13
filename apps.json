@@ -4,18 +4,35 @@
   "apps": [
     {
       "id": "misk",
-      "name": { "ar": "مسك ومداد", "en": "Misk wa Midad" },
+      "name": {
+        "ar": "مسك ومداد",
+        "en": "Misk wa Midad"
+      },
       "tagline": {
         "ar": "مصحف ومواقيت وأذكار وقبلة وصوتيات، بلا حسابات وبلا تتبّع.",
         "en": "Quran, prayer times, athkar, qibla and audio. No accounts, no tracking."
       },
       "icon": "/assets/logo.png",
-      "ios": "",
-      "android": ""
+      "ios": "https://apps.apple.com/app/id6836362618",
+      "android": "https://play.google.com/store/apps/details?id=com.nafahat.yazeed"
+    },
+    {
+      "id": "library",
+      "name": {
+        "ar": "مكتبة مسك ومداد",
+        "en": "Misk wa Midad Library"
+      },
+      "tagline": {
+        "ar": "مكتبة علمية لسطح المكتب، لنظامي ويندوز وماك.",
+        "en": "A scholarly library for desktop, on Windows and Mac."
+      },
+      "icon": "/assets/logo.png",
+      "windows": "https://apps.microsoft.com/detail/9njr9ntht3kc",
+      "mac": ""
     }
   ],
   "desktop": {
     "mac": "",
-    "windows": ""
+    "windows": "https://apps.microsoft.com/detail/9njr9ntht3kc"
   }
 }

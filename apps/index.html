@@ -13,6 +13,7 @@
   <a class="brand" href="/"><img src="/assets/logo.png" alt="">مسك ومداد</a>
   <nav class="site">
     <a href="/apps/" aria-current="page">تطبيقاتنا</a>
+    <a href="/desktop/">الحاسوب</a>
     <a href="/support/">الدعم</a>
     <a href="/privacy/">الخصوصية</a>
   </nav>
@@ -23,7 +24,6 @@
   <h1>تطبيقاتنا</h1>
   <p class="note">كلها بلا إعلانات وبلا تتبّع.</p>
   <section id="list" class="grid" style="margin-top:18px"></section>
-  
 </main>
 
 <footer class="site"><div class="wrap">
@@ -39,7 +39,9 @@ fetch('/apps.json').then(r => r.json()).then(data => {
     el.className = 'card app';
     const links = [
       a.ios ? `<a href="${a.ios}">App Store</a>` : '',
-      a.android ? `<a href="${a.android}">Google Play</a>` : ''
+      a.android ? `<a href="${a.android}">Google Play</a>` : '',
+      a.windows ? `<a href="${a.windows}">Microsoft Store</a>` : '',
+      a.mac ? `<a href="${a.mac}">Mac App Store</a>` : ''
     ].join('');
     el.innerHTML = `<img src="${a.icon}" alt="">
       <div><h3>${a.name.ar}</h3><p>${a.tagline.ar}</p>
