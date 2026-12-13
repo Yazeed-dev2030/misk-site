@@ -14,7 +14,8 @@
       },
       "icon": "/assets/logo.png",
       "ios": "https://apps.apple.com/app/id6836362618",
-      "android": "https://play.google.com/store/apps/details?id=com.nafahat.yazeed"
+      "android": "https://play.google.com/store/apps/details?id=com.nafahat.yazeed",
+      "page": "/app/"
     },
     {
       "id": "library",
@@ -29,7 +30,8 @@
       "icon": "/assets/logo.png",
       "windows": "https://apps.microsoft.com/detail/9njr9ntht3kc",
       "mac": "",
-      "web": "https://miskwamidad.com/desktop/"
+      "web": "https://miskwamidad.com/desktop/",
+      "page": "/desktop/"
     }
   ],
   "desktop": {

@@ -12,6 +12,7 @@
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/logo.png" alt="">مسك ومداد</a>
   <nav class="site">
+    <a href="/app/">المزايا</a>
     <a href="/apps/" aria-current="page">تطبيقاتنا</a>
     <a href="/desktop/">الحاسوب</a>
     <a href="/support/">الدعم</a>
@@ -22,7 +23,7 @@
 
 <main class="wrap doc">
   <h1>تطبيقاتنا</h1>
-  <p class="note">كلها بلا إعلانات وبلا تتبّع.</p>
+  <p class="note">كلها بلا إعلانات وبلا تتبّع. اضغط على أي تطبيق لتعرف مزاياه.</p>
   <section id="list" class="grid" style="margin-top:18px"></section>
 </main>
 
@@ -31,21 +32,23 @@
 </div></footer>
 
 <script>
-// تقرأ القائمة من apps.json؛ الأزرار لا تظهر إلا إن وُجد الرابط.
+// تقرأ القائمة من apps.json. البطاقة كلها قابلة للضغط وتفتح صفحة مزايا التطبيق، والأزرار فوقها تفتح المتاجر.
 fetch('/apps.json').then(r => r.json()).then(data => {
   const list = document.getElementById('list');
   data.apps.forEach(a => {
     const el = document.createElement('div');
-    el.className = 'card app';
-    const links = [
+    el.className = 'card app clickable';
+    const stores = [
       a.ios ? `<a href="${a.ios}">App Store</a>` : '',
       a.android ? `<a href="${a.android}">Google Play</a>` : '',
       a.windows ? `<a href="${a.windows}">Microsoft Store</a>` : '',
       a.mac ? `<a href="${a.mac}">Mac App Store</a>` : ''
     ].join('');
+    const page = a.page || '/apps/';
     el.innerHTML = `<img src="${a.icon}" alt="">
-      <div><h3>${a.name.ar}</h3><p>${a.tagline.ar}</p>
-      <div class="links">${links || '<span class="note">قريبًا</span>'}</div></div>`;
+      <div><h3><a class="stretch" href="${page}">${a.name.ar}</a></h3><p>${a.tagline.ar}</p>
+      <div class="links">${stores || '<span class="note">قريبًا</span>'}</div>
+      <p class="more">عرض المزايا ←</p></div>`;
     list.appendChild(el);
   });
 }).catch(() => {

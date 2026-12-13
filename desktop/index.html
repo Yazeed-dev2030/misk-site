@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تطبيقات الحاسوب — مسك ومداد</title>
+<title>مكتبة مسك العلمية — سطح المكتب</title>
+<meta name="description" content="مكتبة مسك العلمية لطلاب العلم وأهل التوثيق: مراجع وكتب وقارئ PDF وتوثيق وتصدير إلى Word.">
 <link rel="icon" href="/assets/logo.png">
 <script src="/script.js"></script>
 <link rel="stylesheet" href="/style.css">
@@ -12,6 +13,7 @@
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/logo.png" alt="">مسك ومداد</a>
   <nav class="site">
+    <a href="/app/">المزايا</a>
     <a href="/apps/">تطبيقاتنا</a>
     <a href="/desktop/" aria-current="page">الحاسوب</a>
     <a href="/support/">الدعم</a>
@@ -21,22 +23,83 @@
 </div></header>
 
 <main class="wrap doc">
-  <h1>تطبيقات الحاسوب</h1>
-  <p>مكتبة مسك العلمية لنظامي ماك وويندوز.</p>
+  <h1>مكتبة مسك العلمية</h1>
+  <p>تطبيق لطلاب العلم وأهل التوثيق في العلوم الشرعية. كل بياناتك وملفاتك تبقى على جهازك.</p>
+  <div class="badges" style="justify-content:flex-start">
+    <a class="btn" href="https://apps.microsoft.com/detail/9njr9ntht3kc">Microsoft Store</a>
+    <a class="btn ghost" href="#" aria-disabled="true">ماك قريبًا</a>
+  </div>
+  <p class="note">النسخة الحالية لويندوز. نسخة ماك قيد المراجعة لدى آبل، وسيُضاف رابطها عند الاعتماد.</p>
 
-  <section class="grid">
-    <div class="card">
-      <h3>ماك</h3>
-      <p>عبر Mac App Store.</p>
-      <p style="margin-top:12px"><a class="btn" href="#" aria-disabled="true">قريبًا</a></p>
-    </div>
-    <div class="card">
-      <h3>ويندوز</h3>
-      <p>عبر متجر مايكروسوفت.</p>
-      <p style="margin-top:12px"><a class="btn" href="https://apps.microsoft.com/detail/9njr9ntht3kc">Microsoft Store</a></p>
-    </div>
+  <section class="card feature">
+    <h3>المراجع والجلب التلقائي</h3>
+    <ul>
+      <li>مقالات وكتب وأوراق مؤتمرات ورسائل جامعية وتقارير ومواقع، بغلاف مولَّد لكل مرجع.</li>
+      <li>ألصق DOI أو ISBN أو رابط arXiv فتُملأ البيانات كاملة.</li>
+      <li>بحث بالموضوع في OpenAlex وCrossRef وarXiv.</li>
+    </ul>
   </section>
-  <p class="note">نسخة ماك قيد المراجعة لدى آبل، وسيُضاف رابطها عند الاعتماد.</p>
+  <section class="card feature">
+    <h3>قارئ PDF وكتبك</h3>
+    <ul>
+      <li>اسحب ملفات PDF إلى التطبيق فيُستخرج العنوان ويُحفظ الملف على جهازك.</li>
+      <li>قارئ مدمج يتذكّر آخر صفحة قرأتها في كل كتاب.</li>
+      <li>حدّد نصًّا فيُظلَّل بأحد أربعة ألوان ويُحفظ اقتباسًا، أو انسخه.</li>
+      <li>التعرّف الضوئي (OCR) على الكتب المصوّرة دون إنترنت، فتصير قابلة للبحث.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>بحث ذكي</h3>
+    <ul>
+      <li>بحث في نصوص الكتب بفهرس على جهازك يتجاهل التشكيل ويبقى سريعًا مهما كبرت المكتبة.</li>
+      <li>معاملات للبحث مثل <code>author:</code> و<code>tag:</code> و<code>year:</code> و<code>type:</code> و<code>status:</code>.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>التوثيق والتصدير</h3>
+    <ul>
+      <li>سبعة أنماط استشهاد: الأسلوب العلمي الشرعي، وAPA 7، وMLA 9، وChicago، وHarvard، وIEEE، وVancouver.</li>
+      <li>حاشية بالجزء والصفحة، مثل: ابن قدامة، المغني، ج3، ص45.</li>
+      <li>تصدير إلى Word بحواشٍ سفلية حقيقية وقائمة مصادر، وتصدير BibTeX وRIS.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>التوثيق الشرعي لكل مرجع</h3>
+    <ul>
+      <li>الفن (14 فنًّا) والمذهب، وسنة وفاة المؤلف بالهجري، والمحقق، والطبعة، وعدد الأجزاء، وحالة التحقق.</li>
+      <li>توثيق الإذن: نوعه وجهته وشروطه وتاريخه ومرجعه.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>المكتبة المعتمدة ومكتبتي</h3>
+    <ul>
+      <li>حزم <code>.misk</code> يجهّزها الناشر وتصل الطالب للقراءة فقط، مع ملاحظاته واقتباساته الخاصة التي تبقى له عند التحديث.</li>
+      <li>كل حزمة موقّعة رقميًا، فيرفض التطبيق أي حزمة عُدّلت بعد توقيعها.</li>
+      <li>«مكتبتي»: ما تضيفه بنفسك، محلي على جهازك ولا يصل لأحد.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>التنظيم والإحصاءات</h3>
+    <ul>
+      <li>تصنيفات ووسوم ومفضلة وتقييم بالنجوم وحالة القراءة وعمليات جماعية.</li>
+      <li>هدف قراءة سنوي وإحصاءات للأنواع والمؤلفين والوسوم.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>حماية بياناتك</h3>
+    <ul>
+      <li>تراجع عن الحذف، وسلة للمحذوفات 14 يومًا.</li>
+      <li>نسخ احتياطي كامل، ونسخ تلقائي يومي أو أسبوعي أو شهري إلى مجلد تختاره.</li>
+      <li>لا حسابات ولا خوادم ولا تتبّع. لا اتصال بالإنترنت إلا عند الجلب.</li>
+    </ul>
+  </section>
+  <section class="card feature">
+    <h3>الواجهة</h3>
+    <ul>
+      <li>عربية وإنجليزية، ومظهر فاتح وداكن، وخمسة ألوان رئيسية.</li>
+      <li>تعمل على ويندوز 10 (الإصدار 1809 فأعلى) وويندوز 11.</li>
+    </ul>
+  </section>
 </main>
 
 <footer class="site"><div class="wrap">
