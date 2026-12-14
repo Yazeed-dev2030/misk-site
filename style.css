@@ -131,3 +131,12 @@ footer.site a{margin:0 10px;color:var(--muted)}
 html[lang=en] body{font-family:"Plex",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] .hero h1,html[lang=en] .feature h3,html[lang=en] .doc h1{font-family:"Plex",system-ui,sans-serif;font-weight:700}
 html[lang=en] .hero h1{font-size:2.3rem}
+
+/* صفحة الأسئلة الشائعة */
+.faq-search{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:.8px solid var(--outline);border-radius:14px;padding:10px 14px;margin:6px 0 12px}
+.faq-search:focus{outline:none;border-color:var(--primary)}
+.faq-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.faq-cats a{font-size:.85rem;text-decoration:none;color:var(--primary);border:.8px solid var(--line);background:var(--surface-var);border-radius:12px;padding:2px 12px}
+.faq-cat h2{font-size:1.25rem;margin:1.6em 0 .2em}
+.faqpage .faq details p{line-height:1.9}
+[hidden]{display:none!important}
