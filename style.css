@@ -1,8 +1,8 @@
 /* هوية «الحبر والمخطوط» — نفس ألوان التطبيق (MiskPalette): ذهبي على كريمي، وفي الداكن ذهبي على حبر. */
-@font-face{font-family:"Plex";src:url("/assets/plex_arabic_regular.ttf");font-weight:400;font-display:swap}
-@font-face{font-family:"Plex";src:url("/assets/plex_arabic_bold.ttf");font-weight:700;font-display:swap}
-@font-face{font-family:"Amiri";src:url("/assets/amiri_regular.ttf");font-weight:400;font-display:swap}
-@font-face{font-family:"Amiri";src:url("/assets/amiri_bold.ttf");font-weight:700;font-display:swap}
+@font-face{font-family:"Plex";src:url("/assets/plex_arabic_regular.woff2") format("woff2"),url("/assets/plex_arabic_regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url("/assets/plex_arabic_bold.woff2") format("woff2"),url("/assets/plex_arabic_bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Amiri";src:url("/assets/amiri_regular.woff2") format("woff2"),url("/assets/amiri_regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("/assets/amiri_bold.woff2") format("woff2"),url("/assets/amiri_bold.ttf") format("truetype");font-weight:700;font-display:swap}
 
 :root{ /* المخطوط (فاتح) */
   --bg:#F3ECDD;--surface:#FBF7EE;--surface-var:#EFE6D2;
@@ -115,3 +115,19 @@ footer.site a{margin:0 10px;color:var(--muted)}
 .shots figure{margin:0;flex:0 0 auto;width:min(46vw,200px);scroll-snap-align:start;text-align:center}
 .shots img{width:100%;height:auto;display:block;border-radius:22px;border:.8px solid var(--outline);background:var(--surface-var)}
 .shots figcaption{margin-top:6px;font-size:.8rem;color:var(--muted)}
+
+/* رابط اللغة في الترويسة */
+.langlink{font-size:.82rem;color:var(--muted);text-decoration:none;border:.8px solid var(--line);border-radius:12px;padding:4px 12px}
+.langlink:hover{color:var(--primary);border-color:var(--primary)}
+@media(max-width:640px){.langlink{order:2}}
+
+/* الأسئلة الشائعة */
+.faq details{background:var(--surface);border:.8px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--fg)}
+.faq details[open] summary{color:var(--primary);margin-bottom:.4em}
+.faq details p{margin:.3em 0 0;color:var(--muted)}
+
+/* النسخة الإنجليزية */
+html[lang=en] body{font-family:"Plex",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .hero h1,html[lang=en] .feature h3,html[lang=en] .doc h1{font-family:"Plex",system-ui,sans-serif;font-weight:700}
+html[lang=en] .hero h1{font-size:2.3rem}

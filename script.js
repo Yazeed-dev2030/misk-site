@@ -9,7 +9,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('theme-toggle');
-    function paint() { if (btn) btn.textContent = root.dataset.theme === 'dark' ? '☀︎ فاتح' : '☾ داكن'; }
+    var en = (root.lang || '').indexOf('en') === 0;
+    function paint() { if (btn) btn.textContent = root.dataset.theme === 'dark' ? (en ? '☀︎ Light' : '☀︎ فاتح') : (en ? '☾ Dark' : '☾ داكن'); }
     paint();
     if (btn) btn.addEventListener('click', function () {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
