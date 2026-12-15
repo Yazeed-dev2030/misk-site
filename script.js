@@ -186,6 +186,11 @@ document.addEventListener('DOMContentLoaded', function () {
       langlink.setAttribute('lang', other);
       langlink.setAttribute('hreflang', other);
     }
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      var dark = root.dataset.theme === 'dark';
+      themeBtn.textContent = dark ? (isEn ? '☀︎ Light' : '☀︎ فاتح') : (isEn ? '☾ Dark' : '☾ داكن');
+    }
     var links = document.querySelectorAll('a[href="#ar"], a[href="#en"]');
     for (var i = 0; i < links.length; i++) links[i].setAttribute('data-lang-switch', '');
     try { localStorage.setItem(KEY, lang); } catch (e) {}

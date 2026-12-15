@@ -162,3 +162,7 @@ html[lang=en] .hero h1{font-size:2.3rem}
 .lightbox-next{left:14px}
 .lightbox[dir=ltr] .lightbox-prev,.lightbox:not(.rtl) .lightbox-prev{left:14px;right:auto}
 .lightbox:not(.rtl) .lightbox-next{right:14px;left:auto}
+
+/* ظهور نص اللغة الحالية فقط، وتبدّل الكلمات مع لغة الصفحة */
+html[lang=ar] [data-l=en]{display:none !important}
+html[lang=en] [data-l=ar]{display:none !important}
