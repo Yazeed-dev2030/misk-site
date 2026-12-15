@@ -151,3 +151,53 @@ document.addEventListener('DOMContentLoaded', function () {
     if (Math.abs(dx) > 40) step((dx < 0) === rtl ? -1 : 1);
   });
 });
+
+// سياسة الخصوصية: نسخة عربية وإنجليزية في صفحة واحدة، يُعرض منها لغة واحدة فقط.
+// اللغة تُختار من: رابط اللغة في الأعلى أو أسفل العنوان، أو الرابط (#ar / #en)، ثم آخر اختيار للزائر، ثم لغة متصفحه.
+document.addEventListener('DOMContentLoaded', function () {
+  var ar = document.getElementById('ar');
+  var en = document.getElementById('en');
+  if (!ar || !en) return;
+  var KEY = 'misk-privacy-lang';
+
+  function current() {
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'ar' || h === 'en') return h;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'ar' || saved === 'en') return saved;
+    return (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
+  }
+
+  function apply(lang, push) {
+    var isEn = lang === 'en';
+    ar.hidden = isEn;
+    en.hidden = !isEn;
+    var root = document.documentElement;
+    root.lang = isEn ? 'en' : 'ar';
+    root.dir = isEn ? 'ltr' : 'rtl';
+    document.title = isEn ? 'Privacy policy — Misk wa Midad' : document.title;
+    var other = isEn ? 'ar' : 'en';
+    var label = isEn ? 'العربية' : 'English';
+    var langlink = document.querySelector('.langlink');
+    if (langlink) {
+      langlink.textContent = label;
+      langlink.setAttribute('href', '#' + other);
+      langlink.setAttribute('lang', other);
+      langlink.setAttribute('hreflang', other);
+    }
+    var links = document.querySelectorAll('a[href="#ar"], a[href="#en"]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('data-lang-switch', '');
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    if (push) history.replaceState(null, '', '#' + lang);
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#ar"], a[href="#en"]');
+    if (!a) return;
+    e.preventDefault();
+    apply(a.getAttribute('href').slice(1), true);
+  });
+  window.addEventListener('hashchange', function () { apply(current(), false); });
+  apply(current(), false);
+});
