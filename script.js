@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // سياسة الخصوصية: نسخة عربية وإنجليزية في صفحة واحدة، يُعرض منها لغة واحدة فقط.
-// اللغة تُختار من: رابط اللغة في الأعلى أو أسفل العنوان، أو الرابط (#ar / #en)، ثم آخر اختيار للزائر، ثم لغة متصفحه.
+// الافتراضي عربي. تتغير اللغة برابط اللغة في الأعلى أو الروابط داخل النص، أو بالرابط (#ar / #en)، وتتذكر آخر اختيار للزائر.
 document.addEventListener('DOMContentLoaded', function () {
   var ar = document.getElementById('ar');
   var en = document.getElementById('en');
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     if (saved === 'ar' || saved === 'en') return saved;
-    return (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
+    return 'ar';
   }
 
   function apply(lang, push) {
