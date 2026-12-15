@@ -8,6 +8,9 @@
   root.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : system();
 
   document.addEventListener('DOMContentLoaded', function () {
+    // سنة الحقوق تتحدّث تلقائيًا
+    var yrs = document.querySelectorAll('.yr');
+    for (var i = 0; i < yrs.length; i++) yrs[i].textContent = new Date().getFullYear();
     var btn = document.getElementById('theme-toggle');
     var en = (root.lang || '').indexOf('en') === 0;
     function paint() { if (btn) btn.textContent = root.dataset.theme === 'dark' ? (en ? '☀︎ Light' : '☀︎ فاتح') : (en ? '☾ Dark' : '☾ داكن'); }
