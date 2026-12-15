@@ -29,29 +29,86 @@
   });
 })();
 
-// تكبير صور المعرض: الضغط على أي صورة يفتحها بحجمها الكامل فوق الصفحة، ويُغلق بالضغط خارجها أو بزر ×، أو بمفتاح Esc.
+
+// تكبير صور المعرض: الضغط على أي صورة يفتحها بحجمها الكامل، وتتنقل بين صور المعرض نفسه بالأزرار أو مفاتيح الأسهم أو بالسحب على الجوال.
+// يُغلق بزر ×، أو بالضغط خارج الصورة، أو بمفتاح Esc.
 document.addEventListener('DOMContentLoaded', function () {
-  var imgs = document.querySelectorAll('.shots img');
-  if (!imgs.length) return;
+  var groups = document.querySelectorAll('.shots');
+  if (!groups.length) return;
+  var rtl = (document.documentElement.dir || '').toLowerCase() === 'rtl';
+  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  var L = en
+    ? { close: 'Close', prev: 'Previous image', next: 'Next image', zoom: 'zoom' }
+    : { close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية', zoom: 'تكبير' };
+
   var box = document.createElement('div');
-  box.className = 'lightbox';
+  box.className = 'lightbox' + (rtl ? ' rtl' : '');
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
-  box.setAttribute('aria-label', 'عرض الصورة');
+  box.setAttribute('aria-label', en ? 'Image viewer' : 'عرض الصورة');
   box.hidden = true;
-  box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close / إغلاق">×</button><img alt="">';
+  box.innerHTML =
+    '<button type="button" class="lightbox-close" aria-label="' + L.close + '">×</button>' +
+    '<button type="button" class="lightbox-nav lightbox-prev" aria-label="' + L.prev + '">‹</button>' +
+    '<figure class="lightbox-fig"><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lightbox-nav lightbox-next" aria-label="' + L.next + '">›</button>' +
+    '<p class="lightbox-count" aria-live="polite"></p>';
   document.body.appendChild(box);
   var big = box.querySelector('img');
+  var cap = box.querySelector('figcaption');
+  var count = box.querySelector('.lightbox-count');
   var closeBtn = box.querySelector('.lightbox-close');
-  var lastFocus = null;
+  var prevBtn = box.querySelector('.lightbox-prev');
+  var nextBtn = box.querySelector('.lightbox-next');
+  var items = [], cur = 0, lastFocus = null;
 
-  function open(src, alt) {
+  // صور كل معرض على حدة
+  for (var g = 0; g < groups.length; g++) {
+    (function (imgs) {
+      for (var k = 0; k < imgs.length; k++) {
+        (function (idx) {
+          var img = imgs[idx];
+          img.tabIndex = 0;
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-label', (img.alt || '') + ' — ' + L.zoom);
+          var open = function () { show(imgs, idx); };
+          img.addEventListener('click', open);
+          img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+        })(k);
+      }
+    })(groups[g].querySelectorAll('img'));
+  }
+
+  function render() {
+    var it = items[cur];
+    big.src = it.src;
+    big.alt = it.alt;
+    cap.textContent = it.alt;
+    count.textContent = (cur + 1) + ' / ' + items.length;
+    var multi = items.length > 1;
+    prevBtn.hidden = !multi;
+    nextBtn.hidden = !multi;
+    count.hidden = !multi;
+    // في العربية يكون «التالي» على اليسار لأن المعرض يسير من اليمين
+    prevBtn.style.visibility = multi ? '' : 'hidden';
+    nextBtn.style.visibility = multi ? '' : 'hidden';
+  }
+  function show(imgs, idx) {
     lastFocus = document.activeElement;
-    big.src = src;
-    big.alt = alt || '';
+    items = [];
+    for (var j = 0; j < imgs.length; j++) items.push({ src: imgs[j].currentSrc || imgs[j].src, alt: imgs[j].alt });
+    cur = idx;
+    render();
     box.hidden = false;
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
+  }
+  function step(d) {
+    if (items.length < 2) return;
+    cur = (cur + d + items.length) % items.length;
+    render();
   }
   function close() {
     if (box.hidden) return;
@@ -61,18 +118,36 @@ document.addEventListener('DOMContentLoaded', function () {
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  for (var i = 0; i < imgs.length; i++) {
-    (function (img) {
-      img.tabIndex = 0;
-      img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', (img.alt || 'صورة') + ' — تكبير / zoom');
-      img.addEventListener('click', function () { open(img.currentSrc || img.src, img.alt); });
-      img.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img.currentSrc || img.src, img.alt); }
-      });
-    })(imgs[i]);
-  }
-  box.addEventListener('click', function (e) { if (e.target !== big) close(); });
   closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  prevBtn.addEventListener('click', function () { step(-1); });
+  nextBtn.addEventListener('click', function () { step(1); });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lightbox-fig')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowRight') { step(rtl ? -1 : 1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { step(rtl ? 1 : -1); e.preventDefault(); return; }
+    if (e.key === 'Home') { cur = 0; render(); e.preventDefault(); return; }
+    if (e.key === 'End') { cur = items.length - 1; render(); e.preventDefault(); return; }
+    if (e.key === 'Tab') {
+      // حصر التركيز داخل المعرض
+      var f = [closeBtn, prevBtn, nextBtn].filter(function (b) { return !b.hidden && b.style.visibility !== 'hidden'; });
+      if (!f.length) return;
+      var i = f.indexOf(document.activeElement);
+      var n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === -1 || i === f.length - 1 ? 0 : i + 1);
+      f[n].focus();
+      e.preventDefault();
+    }
+  });
+
+  // السحب على الجوال
+  var sx = null;
+  box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 40) step((dx < 0) === rtl ? -1 : 1);
+  });
 });

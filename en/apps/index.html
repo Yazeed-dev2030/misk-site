@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our apps — Misk wa Midad</title>
+<meta name="description" content="The Misk wa Midad apps for mobile, Windows and Mac.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Misk wa Midad"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Our apps — Misk wa Midad"><meta property="og:description" content="The Misk wa Midad apps for mobile, Windows and Mac.">
+<meta property="og:url" content="https://miskwamidad.com/en/apps/"><meta property="og:image" content="https://miskwamidad.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://miskwamidad.com/en/apps/">
+<link rel="alternate" hreflang="ar" href="https://miskwamidad.com/apps/"><link rel="alternate" hreflang="en" href="https://miskwamidad.com/en/apps/">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0E1213">
+<script src="/script.js?v=5"></script>
+<link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/en/"><img src="/assets/logo.png" alt="">Misk wa Midad</a>
+  <nav class="site"><a href="/en/">Home</a><a href="/en/app/">Features</a><a href="/en/apps/" aria-current="page">Apps</a><a href="/en/desktop/">Desktop</a><a href="/en/faq/">FAQ</a><a href="/en/support/">Support</a><a href="/privacy/#en">Privacy</a></nav>
+  <a class="langlink" href="/apps/" hreflang="ar" lang="ar">العربية</a>
+  <button id="theme-toggle" class="theme" type="button" aria-label="Toggle theme"></button>
+</div></header>
+
+<main class="wrap doc">
+  <h1>Our apps</h1>
+  <p class="note">All of them are free of ads and tracking. Tap any app to see its features.</p>
+  <section id="list" class="grid" style="margin-top:18px"></section>
+</main>
+<script>
+// Reads the list from apps.json. The whole card is clickable and opens the app's features page; the buttons on top open the stores.
+fetch('/apps.json').then(r => r.json()).then(data => {
+  const list = document.getElementById('list');
+  data.apps.forEach(a => {
+    const el = document.createElement('div');
+    el.className = 'card app clickable';
+    const stores = [
+      a.ios ? `<a href="${a.ios}">App Store</a>` : '',
+      a.android ? `<a href="${a.android}">Google Play</a>` : '',
+      a.windows ? `<a href="${a.windows}">Microsoft Store</a>` : '',
+      a.mac ? `<a href="${a.mac}">Mac App Store</a>` : ''
+    ].join('');
+    const page = '/en' + (a.page || '/apps/');
+    el.innerHTML = `<img src="${a.icon}" alt="">
+      <div><h3><a class="stretch" href="${page}">${a.name.en}</a></h3><p>${a.tagline.en}</p>
+      <div class="links">${stores || '<span class="note">Coming soon</span>'}</div>
+      <p class="more">View features →</p></div>`;
+    list.appendChild(el);
+  });
+}).catch(() => {
+  document.getElementById('list').textContent = 'Could not load the list.';
+});
+</script>
+</body>
+</html>
+
+<footer class="site"><div class="wrap">
+  <a href="/privacy/#en">Privacy policy</a><a href="/en/about/">About</a><a href="/en/support/">Support</a><a href="mailto:mwc2030@gmail.com">Contact</a>
+  <p class="copy">© <span class="yr">2026</span> Misk wa Midad. All rights reserved.</p>
+</div></footer>
+</body>
+</html>
