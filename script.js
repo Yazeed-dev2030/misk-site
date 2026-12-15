@@ -12,8 +12,10 @@
     var yrs = document.querySelectorAll('.yr');
     for (var i = 0; i < yrs.length; i++) yrs[i].textContent = new Date().getFullYear();
     var btn = document.getElementById('theme-toggle');
-    var en = (root.lang || '').indexOf('en') === 0;
-    function paint() { if (btn) btn.textContent = root.dataset.theme === 'dark' ? (en ? '☀︎ Light' : '☀︎ فاتح') : (en ? '☾ Dark' : '☾ داكن'); }
+    function paint() {
+      var en = (root.lang || '').indexOf('en') === 0;
+      if (btn) btn.textContent = root.dataset.theme === 'dark' ? (en ? '☀︎ Light' : '☀︎ فاتح') : (en ? '☾ Dark' : '☾ داكن');
+    }
     paint();
     if (btn) btn.addEventListener('click', function () {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
