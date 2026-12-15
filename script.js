@@ -207,4 +207,12 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   window.addEventListener('hashchange', function () { apply(current(), false); });
   apply(current(), false);
+  // الرابط مع #en يفتح الصفحة من أعلاها، بدل النزول لقسم مخفي
+  if (location.hash) {
+    var top = function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+    top();
+    window.addEventListener('load', top);
+    setTimeout(top, 50);
+    setTimeout(top, 300);
+  }
 });
